@@ -1,0 +1,238 @@
+/* inherit dashboard look */
+@import url('dashboard-style.css');
+
+/* Page-specific overrides & components */
+.main-content .header h1 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+/* top controls row */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.left-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.right-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* small view toggle buttons */
+.view-toggle .filter-btn {
+    padding: 8px 10px;
+}
+
+/* patient list (cards view) */
+.patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* patient card styling - simplified */
+.patient-card {
+    background: #eaf3fb;
+    border: 1px solid #c3d9ec;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.patient-card .p-name {
+    font-size: 18px;
+    margin: 0 0 4px 0;
+    color: #2b4a6f;
+}
+
+.patient-card .p-next {
+    font-size: 13px;
+    color: #2b4a6f;
+    font-weight: 500;
+    margin: 0 0 4px 0;
+}
+
+.patient-card .p-history {
+    font-size: 12px;
+    color: #333;
+    margin: 0;
+}
+
+/* actions area inside card */
+.card-actions {
+    text-align: right;
+    min-width: 120px;
+}
+
+/* action buttons inside the card */
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+/* shared status tag style */
+.status-tag {
+    padding: 6px 12px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* type colors (matching dashboard) */
+.status-tag.new { background: #3f9ddb; }
+.status-tag.existing { background: #48c279; }
+.status-tag.active { background: #ecc529; color: #333; }
+.status-tag.follow { background: #8e44ad; }
+.status-tag.archived { background: #bdbdbd; color: #333; }
+
+/* table styles */
+.table-container {
+    margin-top: 10px;
+}
+
+#patientsTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+#patientsTable thead th {
+    text-align: left;
+    padding: 12px;
+    background: #f7fbff;
+    border-bottom: 1px solid #e6eef8;
+}
+
+#patientsTable tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #eef6ff;
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+#patientsTable td:nth-child(4) {
+    line-height: 1.5;
+}
+
+#patientsTable td:nth-child(4) b {
+    color: #2b4a6f;
+}
+
+/* search and selects */
+.search-bar {
+    min-width: 220px;
+    padding: 8px 12px;
+    border: 1px solid #c8d9e8;
+    border-radius: 8px;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border: 1px solid #c8d9e8;
+    border-radius: 8px;
+}
+
+/* modal styles */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    background: rgba(10,20,30,0.4);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    width: 480px;
+    max-width: 100%;
+    background: #fff;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 6px 30px rgba(10,20,30,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #333;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="date"],
+.modal-content select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d6e9f8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.modal-actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* small responsive tweaks */
+@media (max-width: 880px) {
+    .sidebar { width: 200px; }
+    .main-content { margin-left: 200px; width: calc(100% - 200px); }
+    .top-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+    .right-controls { justify-content: space-between; }
+}
+
+/* responsive patient card adjustments */
+@media (max-width: 720px) {
+    .patient-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .card-actions {
+        width: 100%;
+        margin-top: 8px;
+    }
+}
+
